@@ -3,6 +3,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Abdul_Portofolio | Abdul Aleem Arshad</title>
+<meta name="description" content="Abdul Aleem Arshad: Winner of Junicorn Cohort 3.0, founder of NERV TECH, builder of crowd-safety and police operations software."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://abdul69.vercel.app/"/>
+<meta property="og:title" content="Abdul Aleem Arshad | Junicorn Cohort 3.0 Winner"/>
+<meta property="og:description" content="Founder of NERV TECH. Crowd-safety, drone monitoring and election-duty platforms."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1c19'/%3E%3Cpath d='M7 9l7 7-7 7M17 23h9' stroke='%23ccff00' stroke-width='3' fill='none'/%3E%3C/svg%3E"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -100,8 +106,9 @@
 </script>
 <style>
     /* ─── HIDE NATIVE CURSOR EVERYWHERE ─── */
-    *, *::before, *::after { cursor: none !important; }
-    body { cursor: none !important; }
+    @media (min-width: 769px) and (pointer: fine) {
+        *, *::before, *::after { cursor: none !important; }
+    }
 
     .noise-overlay {
         background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCT_KJX5PFGW5hSL7zP9GfhIfs8xZxALoaeAr9paqpY8nFJ2q2hlphh_5aVo9o-6vk-2Bc1sQvOF8AbfBz9k7E-PWjDFsOF9Y0mbJPUl7HxjIvbI0a97sbb6N_6s5CtXf3H0vzDN7dGChQcRYwGSgwF56WTvV1Ao65Y6ENPoFis_FffQXRkFZYkZI_PT8O3HZeMFvlZwR_5j4QOIOebR2TKHgappglcnvhjVmp5lDXGerdd0MTkH17aJvrZ_yQVMYGkMxTx1nd9HG0);
@@ -501,6 +508,7 @@
     #mobile-drawer.is-open a:nth-child(3) { transition-delay: .24s; }
     #mobile-drawer.is-open a:nth-child(4) { transition-delay: .30s; }
     #mobile-drawer.is-open a:nth-child(5) { transition-delay: .36s; }
+    #mobile-drawer.is-open a:nth-child(6) { transition-delay: .42s; }
     #mobile-drawer a:hover { color: #506600; }
     #mobile-drawer .drawer-foot {
         margin-top: auto;
@@ -827,8 +835,6 @@
         /* Lighten aurora — keep visual identity, lose the perf cost */
         .aurora .blob { filter: blur(28px); opacity: 0.22; }
 
-        /* Section paint optimization — skip painting offscreen sections */
-        section { content-visibility: auto; contain-intrinsic-size: 1px 800px; }
 
         /* Promote sections to their own layer for cheaper scroll compositing */
         section, header, footer { transform: translateZ(0); }
@@ -839,6 +845,19 @@
         /* Brand caret blink only on desktop */
         .brand-caret { animation: none; opacity: 1; }
     }
+
+    /* ─── Winner badge, ticker, radar ─── */
+    section { scroll-margin-top: 72px; }
+    .win-badge { display:flex; align-items:center; gap:10px; padding:6px 14px; background:#1a1c19; color:#fafaf5; border:2px solid #1a1c19; box-shadow:6px 6px 0 0 #ccff00; transition:transform .2s ease, box-shadow .2s ease; }
+    .win-badge:hover { transform:translate(-3px,-3px); box-shadow:10px 10px 0 0 #ccff00; }
+    .win-badge .material-symbols-outlined { color:#ccff00; font-size:22px; font-variation-settings:"FILL" 1; }
+    .ticker { overflow:hidden; white-space:nowrap; background:#ccff00; color:#161e00; border-bottom:2px solid #1a1c19; padding:14px 0; }
+    .ticker-track { display:inline-flex; animation:tick 30s linear infinite; }
+    .ticker-track span { padding:0 20px; font:700 13px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .ticker:hover .ticker-track { animation-play-state:paused; }
+    @keyframes tick { to { transform:translateX(-50%); } }
+    #radar { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation:none; } .ticker { overflow-x:auto; } }
 
     /* Respect users who explicitly want reduced motion */
     @media (prefers-reduced-motion: reduce) {
@@ -911,6 +930,7 @@
 
   <nav class="hidden md:flex items-center gap-9 relative z-10">
     <a class="nav-link font-label-caps text-label-caps text-primary interactive-audio" href="#hero">HOME</a>
+    <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors interactive-audio" href="#wins">WINS</a>
     <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors interactive-audio" href="#about">ABOUT</a>
     <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors interactive-audio" href="#works">WORKS</a>
     <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors interactive-audio" href="#contact">CONTACT</a>
@@ -929,12 +949,13 @@
 <div id="drawer-backdrop" aria-hidden="true"></div>
 <aside id="mobile-drawer" aria-hidden="true">
   <a href="#hero" data-drawer-link>Home <span class="material-symbols-outlined">arrow_outward</span></a>
+  <a href="#wins" data-drawer-link>Wins <span class="material-symbols-outlined">arrow_outward</span></a>
   <a href="#about" data-drawer-link>About <span class="material-symbols-outlined">arrow_outward</span></a>
   <a href="#works" data-drawer-link>Works <span class="material-symbols-outlined">arrow_outward</span></a>
   <a href="#contact" data-drawer-link>Contact <span class="material-symbols-outlined">arrow_outward</span></a>
   <a href="https://github.com/abdulaleemarshad1979" target="_blank" data-drawer-link>GitHub <span class="material-symbols-outlined">north_east</span></a>
   <div class="drawer-foot">
-    <span>v3.0.0</span>
+    <span>v4.0.0</span>
     <span class="live-pill"><span class="live-dot"></span><span>Online</span></span>
   </div>
 </aside>
@@ -943,17 +964,20 @@
 
 <!-- ─── HERO ─── -->
 <section class="min-h-screen pt-24 flex flex-col md:flex-row border-b-2 border-on-background relative overflow-hidden" id="hero">
-  <div class="flex-1 p-gutter flex flex-col justify-center items-start gap-8 relative z-10">
+  <div class="flex-1 p-gutter flex flex-col justify-center items-start gap-6 relative z-10">
     <div class="flex items-center gap-3 flex-wrap">
       <span class="live-pill"><span class="live-dot"></span><span>Now coding · India</span></span>
-      <span class="font-label-caps text-label-caps text-on-surface-variant">[ v3.0.0 ]</span>
+      <a href="#wins" class="win-badge interactive-audio">
+        <span class="material-symbols-outlined">trophy</span>
+        <span class="font-label-caps text-label-caps uppercase text-primary-container">Winner · Junicorn Cohort 3.0</span>
+      </a>
     </div>
     <div class="space-y-3">
       <span id="hero-tagline" class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 uppercase inline-block min-h-[1em]"></span>
       <h1 class="font-display text-[80px] leading-tight md:text-[100px] font-extrabold tracking-tighter text-on-background uppercase">Hi, I'm <br/><span class="text-primary italic">Abdul!</span></h1>
     </div>
     <p class="font-body-lg text-body-lg max-w-md text-on-surface-variant">
-      B.Tech IT student and sole creator of drone monitoring, election-duty tracking and crowd-safety platforms used by the East Godavari District Police (AP). Intern at the SP Office, East Godavari.
+      Founder of NERV TECH and B.Tech IT student. Sole creator of drone monitoring and election-duty platforms used by the East Godavari District Police (AP). Intern at the SP Office, East Godavari.
     </p>
     <div class="flex gap-4 flex-wrap">
       <a class="brushed-aluminum cyber-accent px-10 py-5 rounded-none font-label-caps text-label-caps uppercase transition-all hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[10px_10px_0px_0px_rgba(26,28,25,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center gap-2 interactive-audio" href="#works">
@@ -967,18 +991,55 @@
   <div class="flex-1 relative vertical-line bg-surface-container-low/40 min-h-[500px]">
     <div class="absolute inset-0 flex items-center justify-center p-gutter">
       <div class="relative w-full h-full border-2 border-on-background shadow-[12px_12px_0px_0px_#ccff00] flex flex-col items-center justify-center bg-surface-container/80 backdrop-blur-md gap-6 p-8 float-y">
-        <div class="w-full max-w-xs border-2 border-on-background bg-on-background text-surface p-6 font-label-caps text-label-caps shadow-[6px_6px_0px_0px_#ccff00]">
+        <canvas id="radar" aria-hidden="true"></canvas>
+        <div class="relative w-full max-w-xs border-2 border-on-background bg-on-background text-surface p-6 font-label-caps text-label-caps shadow-[6px_6px_0px_0px_#ccff00]">
           <div class="text-primary mb-4">$ whoami</div>
           <div class="mb-1 text-outline-variant">NAME    <span class="text-surface">Abdul Aleem Arshad</span></div>
           <div class="mb-1 text-outline-variant">ROLE    <span class="text-primary">AI/LLM + Full-Stack Dev</span></div>
           <div class="mb-1 text-outline-variant">COLLEGE <span class="text-surface">Aditya College of Engg. &amp; Tech.</span></div>
           <div class="mb-1 text-outline-variant">YEAR    <span class="text-surface">B.Tech IT · 2024–2028</span></div>
+          <div class="mb-1 text-outline-variant">FOUNDER <span class="text-surface">NERV TECH</span></div>
+          <div class="mb-1 text-outline-variant">AWARD   <span class="text-primary">Junicorn 3.0 Winner</span></div>
           <div class="mb-1 text-outline-variant">STATUS  <span class="text-primary-container bg-on-surface px-2">OPEN_TO_WORK</span></div>
           <div class="mt-4 text-outline-variant">LANG    <span class="text-surface">EN · HI · UR · ES(learning)</span></div>
         </div>
         <div class="absolute -bottom-6 -left-6 bg-on-background text-surface px-6 py-3 font-label-caps text-label-caps uppercase">
-          Based in AP, India // 2025
+          Based in AP, India // 2026
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track"><div class="inline-flex"><span>Winner · Junicorn Cohort 3.0</span><span aria-hidden="true">★</span><span>Founder · NERV TECH</span><span aria-hidden="true">★</span><span>HackRx 6.0 Finalist</span><span aria-hidden="true">★</span><span>Police-used platforms</span><span aria-hidden="true">★</span><span>Aspire Leaders 2025</span><span aria-hidden="true">★</span><span>Featured on ETV Yuva</span><span aria-hidden="true">★</span></div><div class="inline-flex" aria-hidden="true"><span>Winner · Junicorn Cohort 3.0</span><span aria-hidden="true">★</span><span>Founder · NERV TECH</span><span aria-hidden="true">★</span><span>HackRx 6.0 Finalist</span><span aria-hidden="true">★</span><span>Police-used platforms</span><span aria-hidden="true">★</span><span>Aspire Leaders 2025</span><span aria-hidden="true">★</span><span>Featured on ETV Yuva</span><span aria-hidden="true">★</span></div></div></div>
+
+<!-- ─── WINS ─── -->
+<section class="p-gutter py-margin-lg border-b-2 border-on-background bg-surface" id="wins">
+  <h2 class="font-display text-headline-lg uppercase mb-8">Wins &amp; Recognition</h2>
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+    <div class="md:col-span-7 bg-on-background text-surface border-2 border-on-background shadow-[10px_10px_0px_0px_#ccff00] p-8 md:p-12 flex flex-col justify-between gap-8">
+      <span class="material-symbols-outlined text-primary-container" style="font-size:112px;font-variation-settings:'FILL' 1;">trophy</span>
+      <div>
+        <p class="font-label-caps text-label-caps text-primary-container mb-3">WINNER</p>
+        <h3 class="font-display text-headline-lg uppercase mb-4">Junicorn<br/>Cohort 3.0</h3>
+        <p class="font-body-lg text-body-lg text-outline-variant max-w-md">Won with AERIS, a crowd-safety platform that turns drone and CCTV feeds into live crowd intelligence.</p>
+      </div>
+    </div>
+    <div class="md:col-span-5 flex flex-col gap-gutter">
+      <div class="p-6 glass-card-v2">
+        <span class="material-symbols-outlined text-primary mb-2" style="font-size:40px;">military_tech</span>
+        <h3 class="font-label-caps text-label-caps uppercase mb-2">HackRx 6.0</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Finalist.</p>
+      </div>
+      <div class="p-6 glass-card-v2">
+        <span class="material-symbols-outlined text-primary mb-2" style="font-size:40px;">public</span>
+        <h3 class="font-label-caps text-label-caps uppercase mb-2">Aspire Leaders Program</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Alumnus, completed the 2025 program.</p>
+      </div>
+      <div class="p-6 glass-card-v2">
+        <span class="material-symbols-outlined text-primary mb-2" style="font-size:40px;">live_tv</span>
+        <h3 class="font-label-caps text-label-caps uppercase mb-2">ETV Yuva</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Appeared with the TourGo-Pushkara team, broadcast 15 October 2026.</p>
       </div>
     </div>
   </div>
@@ -994,11 +1055,15 @@
     <div class="font-label-caps text-label-caps space-y-4">
       <div class="flex justify-between border-b border-outline-variant py-2">
         <span>VERSION</span>
-        <span class="text-primary">3.0_STABLE</span>
+        <span class="text-primary">4.0_STABLE</span>
       </div>
       <div class="flex justify-between border-b border-outline-variant py-2">
         <span>ROLE</span>
         <span>INTERN · SP OFFICE EG</span>
+      </div>
+      <div class="flex justify-between border-b border-outline-variant py-2">
+        <span>AWARD</span>
+        <span class="text-primary">JUNICORN_3.0_WINNER</span>
       </div>
       <div class="flex justify-between border-b border-outline-variant py-2">
         <span>HACKATHON</span>
@@ -1063,6 +1128,11 @@
         <span class="skill-tag">React</span>
         <span class="skill-tag">JavaScript</span>
         <span class="skill-tag">Java</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Android</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">Firebase</span>
         <span class="skill-tag">HTML/CSS</span>
         <span class="skill-tag">PostgreSQL</span>
         <span class="skill-tag">MongoDB</span>
@@ -1091,7 +1161,18 @@
 <!-- ─── EXPERIENCE ─── -->
 <section class="p-gutter border-b-2 border-on-background bg-surface-container" id="experience">
   <h2 class="font-display text-headline-lg uppercase mb-8">Experience</h2>
-  <div class="glass-card-v2 p-8 max-w-4xl">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+  <div class="p-8 bg-primary-container border-2 border-on-background shadow-[6px_6px_0px_0px_rgba(26,28,25,1)]">
+    <p class="font-label-caps text-label-caps mb-1">FOUNDER &amp; TECHNICAL LEAD</p>
+    <h3 class="font-headline-md text-headline-md uppercase mb-1">NERV TECH</h3>
+    <p class="font-body-md mb-4">Rajahmundry, India · public-safety software</p>
+    <ul class="font-body-md list-disc pl-6 space-y-2">
+      <li>Leads strategy, R&amp;D and product direction, with two co-founders.</li>
+      <li>Products: AERIS (crowd safety), NERV SOS (offline emergency messaging) and TRACK (field coordination).</li>
+    </ul>
+    <a href="https://nervtech.in/" target="_blank" rel="noopener" class="inline-block mt-6 bg-on-background text-surface px-5 py-3 font-label-caps text-label-caps uppercase">nervtech.in ↗</a>
+  </div>
+  <div class="glass-card-v2 p-8">
     <p class="font-label-caps text-label-caps text-primary mb-1">INTERN · 2026 – PRESENT</p>
     <h3 class="font-headline-md text-headline-md uppercase mb-1">Office of the Superintendent of Police, East Godavari</h3>
     <p class="font-body-md text-on-surface-variant mb-4">Rajahmundry, Andhra Pradesh · Pushkar Cell, Godavari Pushkaralu 2027</p>
@@ -1101,6 +1182,7 @@
       <li>Sole creator of TRACK, used by the police for 2026 ZPTC/MPTC and other 2026 elections.</li>
     </ul>
   </div>
+  </div>
 </section>
 
 <!-- ─── WORKS ─── -->
@@ -1108,13 +1190,28 @@
   <div class="flex justify-between items-end mb-12">
     <h2 class="font-display text-headline-lg uppercase">Selected<br/>Works</h2>
     <div class="font-label-caps text-label-caps text-on-surface-variant pb-2">
-      [ 05 SELECTED PROJECTS ]
+      [ 07 SELECTED PROJECTS ]
     </div>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 
-    <!-- Project 01 -->
+    <!-- AERIS -->
+    <div class="md:col-span-12 group work-item-reveal interactive-audio">
+      <a href="https://nervtech.in/" target="_blank" rel="noopener">
+        <div class="relative overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_#ccff00] bg-on-background text-surface p-8 md:p-12 flex flex-col md:flex-row md:items-center gap-8">
+          <span class="material-symbols-outlined text-primary-container" style="font-size:112px;">radar</span>
+          <div>
+            <p class="font-label-caps text-label-caps text-primary-container mb-2">01 / AERIS · WINNER, JUNICORN COHORT 3.0</p>
+            <h3 class="font-display text-headline-lg uppercase mb-4">Crowd safety<br/>from the sky</h3>
+            <p class="font-body-lg text-body-lg max-w-2xl text-outline-variant">Counts crowd density zone by zone from drone and camera feeds, forecasts it minutes ahead, raises alerts and sends tasks to field phones in English, Telugu and Hindi.</p>
+            <div class="flex gap-2 mt-4 flex-wrap text-on-background"><span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">PyTorch</span><span class="skill-tag">OpenCV</span><span class="skill-tag">YOLO</span></div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Project 02 -->
     <div class="md:col-span-8 group work-item-reveal interactive-audio">
       <a href="https://dmsegpolice.in/" target="_blank">
         <div class="relative aspect-video overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[12px_12px_0px_0px_rgba(26,28,25,1)] bg-surface-container-highest flex flex-col items-center justify-center">
@@ -1125,7 +1222,7 @@
           </div>
           <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           <div class="absolute top-4 left-4 bg-on-background text-surface px-4 py-2 font-label-caps text-label-caps">
-            01 / SMART DRONE MONITORING PLATFORM
+            02 / SMART DRONE MONITORING PLATFORM
           </div>
           <div class="absolute top-4 right-4 bg-on-background text-surface p-2">
             <span class="material-symbols-outlined">north_east</span>
@@ -1142,6 +1239,7 @@
             <span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform duration-500" style="font-size:96px;">route</span>
           </div>
           <div class="mt-auto">
+            <p class="font-label-caps text-label-caps mb-1">03 /</p>
             <h3 class="font-headline-md text-headline-md uppercase">TRACK</h3>
             <p class="font-label-caps text-label-caps text-primary mb-2">ELECTION DUTY · POLICE · 2026</p>
             <div class="flex gap-1 flex-wrap">
@@ -1157,10 +1255,11 @@
       <a href="https://pushkara.vercel.app/" target="_blank">
         <div class="h-full relative overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] bg-primary-container flex flex-col p-8 transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[12px_12px_0px_0px_rgba(26,28,25,1)]">
           <span class="material-symbols-outlined text-on-primary-container mb-4 group-hover:scale-110 transition-transform duration-500" style="font-size:64px;">water</span>
+          <p class="font-label-caps text-label-caps text-on-primary-container mb-1">04 /</p>
           <h3 class="font-headline-md text-headline-md uppercase text-on-primary-container">Pushkaralu 2027</h3>
           <p class="font-label-caps text-label-caps text-on-primary-container mt-1 mb-3">CROWD SAFETY · 300 USERS</p>
           <p class="font-body-md text-body-md text-on-primary-container">Deployed and in use: live ghat crowd levels, SOS alerts, lost-and-found and volunteer dispatch for Godavari Pushkaralu 2027.</p>
-          <div class="flex gap-1 flex-wrap mt-4">
+          <div class="flex gap-1 flex-wrap mt-4 mb-12">
             <span class="skill-tag bg-on-background text-surface border-on-primary-container">FastAPI</span>
             <span class="skill-tag bg-on-background text-surface border-on-primary-container">Redis</span>
             <span class="skill-tag bg-on-background text-surface border-on-primary-container">PostgreSQL</span>
@@ -1174,11 +1273,11 @@
 
     <!-- Project 04 -->
     <div class="md:col-span-8 group work-item-reveal interactive-audio">
-      <a href="https://interview-coach-nu-coral.vercel.app/" target="_blank">
+      <a href="https://interviewcoach-hub.vercel.app/" target="_blank">
         <div class="relative aspect-[21/9] overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[12px_12px_0px_0px_rgba(26,28,25,1)] bg-on-background">
           <div class="h-full flex items-center p-gutter">
             <div>
-              <p class="font-label-caps text-label-caps text-primary mb-2">04 / INTERVIEW COACH</p>
+              <p class="font-label-caps text-label-caps text-primary mb-2">05 / INTERVIEW COACH</p>
               <h3 class="font-display text-headline-lg uppercase text-surface mb-4">AI Interview<br/>Coach</h3>
               <p class="font-body-lg text-body-lg max-w-lg text-outline-variant">Adaptive AI mock interviews and live group discussions with evidence-based reports. Deployed, 250 active users.</p>
               <div class="flex gap-2 mt-4 flex-wrap">
@@ -1196,21 +1295,34 @@
       </a>
     </div>
 
+    <!-- NERV SOS -->
+    <div class="md:col-span-4 group work-item-reveal interactive-audio">
+      <a href="https://github.com/abdulaleemarshad1979/Messanger" target="_blank" rel="noopener">
+        <div class="h-full border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] bg-primary-container p-8">
+          <span class="material-symbols-outlined mb-4" style="font-size:64px;">sos</span>
+          <p class="font-label-caps text-label-caps mb-1">06 / IN DEVELOPMENT</p>
+          <h3 class="font-headline-md text-headline-md uppercase mb-2">NERV SOS</h3>
+          <p class="font-body-md text-body-md">Android SOS over Bluetooth/Nearby with no internet. Direct phone-to-phone verified; multi-hop relay still to be field tested.</p>
+          <div class="flex gap-1 flex-wrap mt-4"><span class="skill-tag">Android</span><span class="skill-tag">Bluetooth</span><span class="skill-tag">Offline</span></div>
+        </div>
+      </a>
+    </div>
+
     <!-- Project 05 -->
-    <div class="md:col-span-12 group work-item-reveal interactive-audio">
+    <div class="md:col-span-8 group work-item-reveal interactive-audio">
       <a href="https://github.com/abdulaleemarshad1979" target="_blank">
-        <div class="relative overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[12px_12px_0px_0px_rgba(26,28,25,1)] bg-surface-container p-8 flex flex-col md:flex-row items-center gap-8">
+        <div class="relative overflow-hidden border-2 border-on-background shadow-[8px_8px_0px_0px_rgba(26,28,25,1)] transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[12px_12px_0px_0px_rgba(26,28,25,1)] bg-surface-container p-8 h-full flex flex-col items-start gap-4">
           <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors duration-500" style="font-size:80px;">offline_bolt</span>
           <div>
-            <p class="font-label-caps text-label-caps text-primary mb-1">05 / OFFLINEVAULT</p>
+            <p class="font-label-caps text-label-caps text-primary mb-1">07 / OFFLINEVAULT</p>
             <h3 class="font-headline-md text-headline-md uppercase text-on-background mb-2">Offline-First PWA</h3>
             <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Production-grade offline web app with Service Workers, IndexedDB, Cache Storage, and a Node.js/Express backend. Three-layer architecture: server as Truth Owner, SW as Truth Cache, UI as Truth Display.</p>
             <div class="flex gap-2 mt-4 flex-wrap">
               <span class="skill-tag">PWA</span><span class="skill-tag">Service Workers</span><span class="skill-tag">IndexedDB</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express</span>
             </div>
           </div>
-          <div class="md:ml-auto self-start">
-            <span class="font-label-caps text-label-caps text-on-surface-variant">FULL CASE STUDY →</span>
+          <div>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">GITHUB PROFILE →</span>
           </div>
         </div>
       </a>
@@ -1241,21 +1353,21 @@
     </div>
   </div>
   <div class="flex-1 p-gutter bg-surface/40 backdrop-blur-md flex items-center justify-center vertical-line">
-    <form class="w-full max-w-md space-y-6 glass-card-v2 p-8">
+    <form id="contact-form" class="w-full max-w-md space-y-6 glass-card-v2 p-8">
       <div class="space-y-2">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Name</label>
-        <input class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" placeholder="Your Name" type="text"/>
+        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="cf-name">Name</label>
+        <input class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" id="cf-name" name="name" required placeholder="Your Name" type="text"/>
       </div>
       <div class="space-y-2">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email</label>
-        <input class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" placeholder="you@example.com" type="email"/>
+        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="cf-email">Email</label>
+        <input class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" id="cf-email" name="email" required placeholder="you@example.com" type="email"/>
       </div>
       <div class="space-y-2">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Message</label>
-        <textarea class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" placeholder="Tell me about your project or opportunity..." rows="4"></textarea>
+        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="cf-message">Message</label>
+        <textarea class="w-full bg-white/40 backdrop-blur border-2 border-on-background p-4 font-body-md focus:outline-none focus:ring-0 focus:border-primary shadow-inner" id="cf-message" name="message" required placeholder="Tell me about your project or opportunity..." rows="4"></textarea>
       </div>
       <button class="w-full brushed-aluminum cyber-accent p-6 font-label-caps text-label-caps uppercase transition-all hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[10px_10px_0px_0px_rgba(26,28,25,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none interactive-audio" type="submit">
-        <span>Send Transmission</span>
+        <span>Send via Email App</span>
       </button>
     </form>
   </div>
@@ -1265,12 +1377,13 @@
 
 <!-- Footer -->
 <footer class="p-gutter border-t-2 border-on-background flex justify-between items-center bg-surface-container-low font-label-caps text-label-caps flex-wrap gap-4">
-  <div>© 2025 ABDUL_ALEEM_ARSHAD / ALL_RIGHTS_RESERVED</div>
+  <div>© 2026 ABDUL_ALEEM_ARSHAD / ALL_RIGHTS_RESERVED</div>
   <div class="flex gap-4 flex-wrap">
     <a href="https://github.com/abdulaleemarshad1979" target="_blank" class="hover:text-primary transition-colors">GITHUB</a>
     <a href="https://linkedin.com/in/abdulaleemarshad-mohammed-" target="_blank" class="hover:text-primary transition-colors">LINKEDIN</a>
+    <span>JUNICORN_3.0_WINNER</span>
     <span>HACKRX_6.0_FINALIST</span>
-    <span class="text-primary-container bg-on-background px-2">v3.0.0</span>
+    <span class="text-primary-container bg-on-background px-2">v4.0.0</span>
   </div>
 </footer>
 
@@ -1443,6 +1556,8 @@
 
   const sectionMeta = {
     hero:    { icon: 'home',   label: 'HOME',    radius: '999px' },
+    wins:    { icon: 'trophy', label: 'WINS',   radius: '14px'  },
+    experience: { icon: 'badge', label: 'EXP',  radius: '14px'  },
     about:   { icon: 'bolt',   label: 'ABOUT',   radius: '20px'  },
     works:   { icon: 'work',   label: 'WORKS',   radius: '4px'   },
     contact: { icon: 'person', label: 'CONTACT', radius: '999px' }
@@ -1611,19 +1726,17 @@
   // ─── Scramble-on-reveal ────────────────────────────────────────────────────
   const scrambleChars = '!<>-_\\/[]{}—=+*^?#';
   function scrambleText(el) {
-    const original = el.dataset.scrambleOrig || el.textContent;
-    el.dataset.scrambleOrig = original;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push([walker.currentNode, walker.currentNode.nodeValue]);
     let frame = 0;
     const total = 18;
     const interval = setInterval(() => {
-      let out = '';
-      for (let i = 0; i < original.length; i++) {
-        if (frame >= (i / original.length) * total) out += original[i];
-        else if (original[i] === ' ' || original[i] === '\n') out += original[i];
-        else out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-      }
-      el.textContent = out;
-      if (++frame > total) { el.textContent = original; clearInterval(interval); }
+      nodes.forEach(([node, original]) => {
+        node.nodeValue = [...original].map((c, i) =>
+          frame >= (i / original.length) * total || /\s/.test(c) ? c : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]).join('');
+      });
+      if (++frame > total) { nodes.forEach(([node, original]) => node.nodeValue = original); clearInterval(interval); }
     }, 35);
   }
   // Scramble text — skip on mobile, the setInterval repaints large headlines
@@ -1643,7 +1756,7 @@
   (() => {
     const el = document.getElementById('hero-tagline');
     if (!el) return;
-    const phrases = ['Full-Stack + AI Developer','Creator, Police Drone Monitoring','Creator, TRACK Election Platform','SP Office Intern','Aspire Leaders Alumnus','Production Shipper'];
+    const phrases = ['Junicorn 3.0 Winner','Founder, NERV TECH','Full-Stack + AI Developer','Creator, Police Drone Monitoring','Creator, TRACK Election Platform','SP Office Intern','Aspire Leaders Alumnus','Production Shipper'];
     let pi = 0, ci = 0, deleting = false;
     const tick = () => {
       const word = phrases[pi];
@@ -1721,6 +1834,38 @@
       }, { passive: true });
     });
   }
+
+  // ─── Contact form -> visitor's email app (static site, no backend) ────────
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    location.href = 'mailto:abdulaleemarshadm@gmail.com?subject=' + encodeURIComponent('Portfolio: ' + f.get('name')) +
+      '&body=' + encodeURIComponent(f.get('message') + '\n\n' + f.get('name') + ' <' + f.get('email') + '>');
+  });
+
+  // ─── Hero radar (decorative) ──────────────────────────────────────────────
+  (() => {
+    const c = document.getElementById('radar'), x = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
+    const dots = Array.from({ length: 70 }, () => [Math.random() * Math.PI * 2, Math.sqrt(Math.random())]);
+    let visible = true, raf = 0;
+    const draw = (t) => {
+      const w = c.width = c.clientWidth, h = c.height = c.clientHeight;
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.48, sweep = (t / 1400) % (Math.PI * 2);
+      x.strokeStyle = 'rgba(80,102,0,.25)';
+      [0.33, 0.66, 1].forEach(k => { x.beginPath(); x.arc(cx, cy, R * k, 0, Math.PI * 2); x.stroke(); });
+      x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
+      x.fillStyle = 'rgba(171,214,0,.22)';
+      x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R, sweep - 0.6, sweep); x.fill();
+      dots.forEach(([a, r]) => {
+        const age = (sweep - a + Math.PI * 4) % (Math.PI * 2);
+        x.fillStyle = `rgba(80,102,0,${Math.max(0.12, 1 - age / 3)})`;
+        x.beginPath(); x.arc(cx + Math.cos(a) * r * R, cy + Math.sin(a) * r * R, 3, 0, Math.PI * 2); x.fill();
+      });
+      raf = !still && visible ? requestAnimationFrame(draw) : 0;
+    };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(c);
+  })();
 
   // ─── Refresh ScrollTrigger on orientation change ──────────────────────────
   window.addEventListener('orientationchange', () => {
